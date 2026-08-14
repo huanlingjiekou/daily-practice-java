@@ -1,0 +1,50 @@
+### JetBrains IDE ###
+# 忽略整个 .idea 配置目录（推荐）
+.idea/
+
+# 如果团队需要共享部分配置，可取消下面注释，但务必保留 workspace.xml 等个人文件被忽略
+# .idea/**/workspace.xml
+# .idea/**/tasks.xml
+# .idea/**/usage.statistics.xml
+# .idea/**/dictionaries
+# .idea/**/shelf
+
+# 忽略模块配置文件
+*.iml
+*.iws
+*.ipr
+
+### 编译与构建产物 ###
+# Maven / Gradle 构建目录
+target/
+build/
+out/
+
+# Java 编译产物
+*.class
+*.jar
+*.war
+*.ear
+
+### 日志与临时文件 ###
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+### 操作系统文件 ###
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
