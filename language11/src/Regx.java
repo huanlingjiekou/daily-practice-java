@@ -68,10 +68,32 @@ public class Regx {
 //
 //
 //}
-    public static void main(String[] args) {
-        List<User> list = Arrays.asList(new User("zhangsan", 1L), new User("lisi", 2L), new User("lisi", 2L));
-        list.stream().collect(Collectors.toMap(User::getId,User::getName));
+//    public static void main(String[] args) {
+//        List<User> list = Arrays.asList(new User("zhangsan", 1L), new User("lisi", 2L), new User("lisi", 2L));
+//        list.stream().collect(Collectors.toMap(User::getId,User::getName));
+//
+//    }
+//    public static void main(String[] args){
+//        List<String> list=Arrays.asList("hello","hello "," hellow ","g o"," ",null);
+//        cleanAndDeduplicate(list);
+//
+//    }
+//	public static void cleanAndDeduplicate(List<String> list){
+//		list.stream().filter(s->s!=null&&!s.isEmpty())
+//                .map(s->s.trim().replaceAll("\\s+",""))
+//                .collect(Collectors.toMap(s->s,s->1,Integer::sum))
+//
+//
+//
+//	}
+public static void main(String[] args) {
+    String password="10086,abc";
+    String regex="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,16}$";
+	Pattern p=Pattern.compile(regex);
+    boolean matches = password.matches(regex);
 
 
-    }
+}
+
+
 }

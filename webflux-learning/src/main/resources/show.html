@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebFlux 群聊测试</title>
+</head>
+<body>
+<input type="text" id="msgInput" placeholder="输入消息...">
+<button onclick="sendMessage()">发送</button>
+<div id="chatBox" style="margin-top:20px; border:1px solid #ccc; padding:10px;"></div>
+
+<script>
+    // 建立 WebSocket 连接
+    const socket = new WebSocket("ws://localhost:8080/ws/chat");
+
+    socket.onopen = function(event) {
+        console.log("已连接到群聊服务器");
+    };
+
+    // 接收群聊消息
+    socket.onmessage = function(event) {
+        const chatBox = document.getElementById('chatBox');
+        chatBox.innerHTML += `<p>${event.data}</p>`;
+    };
+
+    socket.onclose = function() {
+        console.log("连接已断开");
+    };
+
+    // 发送消息
+    function sendMessage() {
+        const input = document.getElementById('msgInput');
+        socket.send(input.value);
+        input.value = '';
+    }
+</script>
+</body>
+</html>

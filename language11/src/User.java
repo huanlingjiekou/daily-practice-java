@@ -1,13 +1,16 @@
 public class User {
     private String name;
     private Long id;
+    private Address address;
+
 
     public User() {
     }
 
-    public User(String name, Long id) {
+    public User(String name, Long id, Address address) {
         this.name = name;
         this.id = id;
+        this.address = address;
     }
 
     /**
@@ -42,7 +45,23 @@ public class User {
         this.id = id;
     }
 
+    /**
+     * 获取
+     * @return address
+     */
+    public Address getAddress() {
+        return address;
+    }
+
+    /**
+     * 设置
+     * @param address
+     */
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
     public String toString() {
-        return "User{name = " + name + ", id = " + id + "}";
+        return "User{name = " + name + ", id = " + id + ", address = " + address + "}";
     }
 }
