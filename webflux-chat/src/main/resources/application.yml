@@ -1,0 +1,25 @@
+# ==================== 服务配置 ====================
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path:
+spring:
+  r2dbc:
+    url: r2dbc:mysql://centos:3306/im_db?useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  data:
+    redis:
+      host: centos
+      port: 6379
+      password: 123
+
+
+# ==================== 日志 ====================
+logging:
+  level:
+    root: INFO
+    com.shadowtradingplatform.trade: DEBUG
+    org.springframework.amqp: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
