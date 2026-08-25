@@ -1,0 +1,18 @@
+spring:
+  kafka:
+    bootstrap-servers: centos:9092 # 你的Kafka集群地址
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: demo-consumer-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false # 关闭自动提交，业务成功后手动ack
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*" # 信任所有包，防止反序列化报错
+    listener:
+      ack-mode: MANUAL_IMMEDIATE # 手动立即提交offset
+server:
+  port: 8080
