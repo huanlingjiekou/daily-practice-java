@@ -26,16 +26,15 @@ import java.util.stream.Collectors;
 public class GroupMembersServiceImpl extends ServiceImpl<GroupMembersMapper, GroupMembers>
     implements GroupMembersService{
 
-    private final GroupMembersService groupMembersService;
     private final StringRedisTemplate redisTemplate;
     private final RedissonClient redissonClient;
 
 
-    public List<Long> reflashGroupMenbers(String groupId) {
+    public Set<String> reflashGroupMenbers(String groupId) {
         String key = "group:info:" + groupId;
 
         // 1. 从数据库查询最新的群成员数据
-        List<GroupMembers> list = groupMembersService.lambdaQuery()
+        List<GroupMembers> list = lambdaQuery()
                 .eq(GroupMembers::getGroupId, groupId)
                 .list();
 
@@ -53,22 +52,20 @@ public class GroupMembersServiceImpl extends ServiceImpl<GroupMembersMapper, Gro
         }
 
         // 5. 将 String 类型的 userId 转换为 Long 并返回给调用方
-        return userIds.stream()
-                .map(Long::valueOf)
-                .collect(Collectors.toList());
+        return userIds;
     }
 
 
 
     @Override
-    public List<Long> getGroupMembers(String groupId) {
+    public Set<String> getGroupMembers(String groupId) {
         String key = "group:info:" + groupId;
         String lockKey = "lock:" + key;
 
         // 1. 尝试直接从缓存获取
         Set<String> members = redisTemplate.opsForSet().members(key);
         if (members != null && !members.isEmpty()) {
-            return members.stream().map(Long::valueOf).collect(Collectors.toList());
+            return members;
         }
 
         // 2. 缓存未命中，尝试获取 Redisson 分布式锁（防止击穿）
@@ -84,7 +81,7 @@ public class GroupMembersServiceImpl extends ServiceImpl<GroupMembersMapper, Gro
                 // （因为可能有其他线程刚刚建好缓存并释放了锁）
                 members = redisTemplate.opsForSet().members(key);
                 if (members != null && !members.isEmpty()) {
-                    return members.stream().map(Long::valueOf).collect(Collectors.toList());
+                    return members;
                 }
 
                 // 4. 真正去查数据库并重建缓存（直接复用无锁刷新方法）

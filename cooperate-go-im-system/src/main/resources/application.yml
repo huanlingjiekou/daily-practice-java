@@ -51,17 +51,25 @@ mybatis-plus:
     db-config:
       # 全局主键策略：使用数据库自增
       id-type: auto
-server:
-  port: 8080
+  mapper-default-scope:
+
 dubbo:
   application:
     name: dubbo-provider
   protocol:
     name: dubbo
-    port: 20880 # Dubbo RPC 通信端口
+    port: 20880
   registry:
-    address: nacos://centos:8848 # 将服务注册到 Nacos
+    address: nacos://centos:8848
     username: nacos
     password: nacos
+    register-mode: instance  # ✅ 正确位置：在 registry 下；正确值：instance
+  provider:
+    version: 1.1.0
+  consumer:
+    version: 1.1.0
+    check: false
+
+
 
 

@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.huan.im.domain.po.GroupMembers;
 
 import java.util.List;
+import java.util.Set;
 
 /**
 * @author huanlingjiekou
@@ -13,5 +14,5 @@ import java.util.List;
 */
 public interface GroupMembersService extends IService<GroupMembers> {
 
-     List<Long> getGroupMembers(String groupId);
+     Set<String> getGroupMembers(String groupId);
 }

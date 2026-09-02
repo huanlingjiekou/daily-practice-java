@@ -16,11 +16,14 @@ import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
+@DubboService(version = "1.1.0")
 public class IRemoteGroupsImpl implements IRemoteGroups {
     private final GroupMembersService groupMembersService;
 
-    @DubboService(version = "1.1.0")
-    public List<Long> getGroupMembers(String groupId){
+
+
+    @Override
+    public Set<String> getGroupMembers(String groupId){
         return  groupMembersService.getGroupMembers(groupId);
     }
 }
