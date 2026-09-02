@@ -22,6 +22,30 @@
     <relativePath/>
   </parent>
 
+
+
+  <repositories>
+    <!-- 1. 优先使用 Apache 官方仓库（包含此依赖） -->
+    <repository>
+      <id>apache.snapshots</id>
+      <name>Apache Development Snapshot Repository</name>
+      <url>https://repository.apache.org/snapshots/</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+
+    <!-- 2. 如果官方仓库没有，再从阿里云下载其他依赖 -->
+    <repository>
+      <id>aliyunmaven</id>
+      <name>阿里云公共仓库</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+    </repository>
+  </repositories>
+
   <dependencies>
 
     <dependency>
@@ -47,17 +71,32 @@
     <dependency>
       <groupId>org.apache.dubbo</groupId>
       <artifactId>dubbo-spring-boot-starter</artifactId>
-      <version>3.2.10</version>
+      <version>3.3.6</version>
     </dependency>
     <dependency>
       <groupId>org.apache.dubbo</groupId>
       <artifactId>dubbo-nacos-spring-boot-starter</artifactId>
-      <version>3.2.10</version>
+      <version>3.3.6</version>
     </dependency>
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
     </dependency>
+    <dependency>
+      <groupId>com.google.protobuf</groupId>
+      <artifactId>protobuf-java</artifactId>
+      <version>3.25.3</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.protobuf</groupId>
+      <artifactId>protobuf-java</artifactId>
+      <version>3.25.8</version>
+    </dependency>
+
+
+
+
+
 
     <dependency>
       <groupId>com.github.xiaoymin</groupId>
@@ -90,4 +129,6 @@
 
 
   </dependencies>
+
+
 </project>
