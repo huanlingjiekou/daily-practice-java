@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huan.im.mapper.GroupMessagesMapper">
+
+    <resultMap id="BaseResultMap" type="generator.domain.GroupMessages">
+            <id property="id" column="id" />
+            <result property="msgId" column="msg_id" />
+            <result property="groupId" column="group_id" />
+            <result property="fromUser" column="from_user" />
+            <result property="content" column="content" />
+            <result property="msgType" column="msg_type" />
+            <result property="seq" column="seq" />
+            <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,msg_id,group_id,from_user,content,msg_type,
+        seq,created_at
+    </sql>
+</mapper>

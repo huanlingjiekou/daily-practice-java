@@ -14,5 +14,54 @@ spring:
         spring.json.trusted.packages: "*" # 信任所有包，防止反序列化报错
     listener:
       ack-mode: MANUAL_IMMEDIATE # 手动立即提交offset
+  # 1. MySQL 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://centos:3306/im?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+
+  # 2. Redis 基础配置 (Redisson 会自动读取此处的连接信息)
+  data:
+    redis:
+      host: centos
+      port: 6379
+      password: 123  # 如果没有密码可以删掉这行
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: -1ms
+
+# 3. MyBatis-Plus 配置
+mybatis-plus:
+  # 指定 Mapper XML 文件路径 (对应我们刚才创建的 IdempotentRecordMapper.xml)
+  mapper-locations: classpath:mapper/*.xml
+  # 指定实体类别名包路径 (方便在 XML 中直接使用类名)
+  type-aliases-package: com.example.idempotent.entity
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 开发环境建议开启 SQL 日志打印，方便调试
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 全局主键策略：使用数据库自增
+      id-type: auto
 server:
   port: 8080
+dubbo:
+  application:
+    name: dubbo-provider
+  protocol:
+    name: dubbo
+    port: 20880 # Dubbo RPC 通信端口
+  registry:
+    address: nacos://centos:8848 # 将服务注册到 Nacos
+    username: nacos
+    password: nacos
+
+
