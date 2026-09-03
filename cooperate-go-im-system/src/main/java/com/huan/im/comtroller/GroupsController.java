@@ -18,8 +18,7 @@ public class GroupsController {
 
     @GetMapping("/test/{id}")
     public void Test(@PathVariable("id") String id){
-        Set<String> groupMembers = remoteGroups.getGroupMembers(id);
-        System.out.println(groupMembers);
+
 
     }
 

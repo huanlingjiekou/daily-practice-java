@@ -71,12 +71,12 @@
     <dependency>
       <groupId>org.apache.dubbo</groupId>
       <artifactId>dubbo-spring-boot-starter</artifactId>
-      <version>3.3.6</version>
+      <version>3.2.10</version>
     </dependency>
     <dependency>
       <groupId>org.apache.dubbo</groupId>
       <artifactId>dubbo-nacos-spring-boot-starter</artifactId>
-      <version>3.3.6</version>
+      <version>3.2.10</version>
     </dependency>
     <dependency>
       <groupId>org.projectlombok</groupId>
@@ -85,13 +85,9 @@
     <dependency>
       <groupId>com.google.protobuf</groupId>
       <artifactId>protobuf-java</artifactId>
-      <version>3.25.3</version>
-    </dependency>
-    <dependency>
-      <groupId>com.google.protobuf</groupId>
-      <artifactId>protobuf-java</artifactId>
       <version>3.25.8</version>
     </dependency>
+
 
 
 
@@ -129,6 +125,63 @@
 
 
   </dependencies>
+
+  <build>
+    <extensions>
+      <!-- 用于识别当前操作系统，自动下载对应的 protoc -->
+      <extension>
+        <groupId>kr.motd.maven</groupId>
+        <artifactId>os-maven-plugin</artifactId>
+        <version>1.7.0</version>
+      </extension>
+    </extensions>
+    <plugins>
+      <plugin>
+        <groupId>org.xolstice.maven.plugins</groupId>
+        <artifactId>protobuf-maven-plugin</artifactId>
+        <version>0.6.1</version> <!-- 这个版本是经典的，如果不行可以试 0.5.1 -->
+        <configuration>
+          <!-- 这里的版本必须和你 dependency 里的 protobuf-java 版本一致！ -->
+          <protocArtifact>com.google.protobuf:protoc:3.25.8:exe:${os.detected.classifier}</protocArtifact>
+          <pluginId>grpc-java</pluginId> <!-- 如果你不用 gRPC 可以去掉这行，只用 dubbo triple 不需要这个 -->
+          <pluginArtifact>io.grpc:protoc-gen-grpc-java:1.62.2:exe:${os.detected.classifier}</pluginArtifact>
+
+          <!-- 关键点：确保输出目录正确 -->
+          <outputDirectory>${project.build.directory}/generated-sources/protobuf/java</outputDirectory>
+          <clearOutputDirectory>false</clearOutputDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>compile</goal>
+              <!-- 如果你需要生成 gRPC 的 stub 才加下面这行，纯 Dubbo Triple 不需要 -->
+              <!-- <goal>compile-custom</goal> -->
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>add-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <!-- 这里指向生成的目录 -->
+                <source>${project.build.directory}/generated-sources/protobuf/java</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 
 
 </project>

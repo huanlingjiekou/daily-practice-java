@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package group;
+
+// ⭐ Go 端的包路径
+option go_package = "my-im-system/proto;group";
+
+// ⭐ Java 端的包路径
+option java_package = "com.huan.im.proto";
+option java_multiple_files = true;
+
+message GroupRequest {
+  string group_id = 1;
+}
+
+message GroupResponse {
+  repeated string members = 1;
+}
+
+service IRemoteGroups {
+  rpc GetGroupMembers(GroupRequest) returns (GroupResponse);
+}

@@ -54,8 +54,11 @@ mybatis-plus:
   mapper-default-scope:
 
 dubbo:
+
   application:
     name: dubbo-provider
+    metadata-service-protocol: dubbo
+    metadata-type: local
   protocol:
     name: tri
     port: 50051
